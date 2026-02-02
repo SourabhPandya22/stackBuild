@@ -11,7 +11,8 @@ $(document).ready(function () {
         $(this).addClass('active');
 
         const selectedCity = $(this).text();
-        $('#citySelect').html(`<option value="${selectedCity}" selected>${selectedCity}</option>`);
+        $('#citySelect').val(selectedCity); // ← updated for input box
+
         $('#cityModal').modal('hide');
     });
 
@@ -148,6 +149,17 @@ $(document).ready(function () {
     // Click underline box to focus input
     $(".otp-box").click(function () {
         $("#otpRealInput").focus();
+    });
+
+
+    $("select").css("color", "#C8BFBF"); // default grey for first option
+
+    $("select").on("change", function () {
+        if ($(this).val() === "0") {
+            $(this).css("color", "#C8BFBF"); // grey if first option selected
+        } else {
+            $(this).css("color", "#181A20"); // dark if user chooses another
+        }
     });
 
 });

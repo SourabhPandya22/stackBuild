@@ -34,15 +34,16 @@
 
 
         <div class="content-wrapper">
+
+            <a class="btn btn-transparent whatsApp-fixed"><span class="icon-whatsapp-black"></span></a>
+
             <!-- city selection section -->
             <section class="city-select-sec">
                 <div class="container">
                     <p>Amet consectetur adipisicing</p>
                     <h2><span>Find Your</span> Perfect Place.</h2>
                     <div class="city-select-inner">
-                        <select id="citySelect" class="form-select">
-                            <option value="N/A">Select City</option>
-                        </select>
+                        <input type="text" placeholder="Select City" name="" class="form-select"  id="citySelect" autocomplete="off">
                         <button class="btn btn-orange btn-circle search-btn">
                             <img src="../assets/img/home/select-city/search-icon.svg" alt="">Search
                         </button>
@@ -53,8 +54,9 @@
                         <div class="modal-dialog modal-dialog-centered modal-lg">
                             <div class="modal-content city-modal">
                                 <div class="modal-header border-0">
-                                    <h5 class="modal-title">Select a city</h5>
-
+                                    <h5 class="modal-title">Select a city</h5> 
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
                                     <!-- Search Bar -->
                                     <div class="input-group">
                                         <input type="text" class="form-control city-search"
@@ -63,9 +65,6 @@
                                             <img src="../assets/img/home/select-city/search-icon.svg" alt="">
                                         </span>
                                     </div>
-
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                        aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
                                     <h6 class="text-muted mb-3">POPULAR CITIES</h6>

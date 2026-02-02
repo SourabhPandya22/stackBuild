@@ -71,12 +71,23 @@
     .testiminial-slider .swiper-slide{
         opacity: 1;
     }
+    .checkbox-outer{
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 @media screen and (max-width: 991px){
     body{
+        padding-top: 100px;
+    }
+    body, .editor-content p, .editor-content ul, .editor-content ol{
         font-size: 12px;
         line-height: 150%;
+    }
+    .editor-content ul li::before{
+        height: 4px;
+        width: 4px;
+        top: 7px;
     }
     h3{
         font-size: 16px;
@@ -88,7 +99,7 @@
         border-radius: 10px;
     }
     .why-choose-sec{
-        padding: 48px 0 55px;
+        padding: 48px 0 100px;
     }
     .why-choose-sec .container{
         position: relative;
@@ -106,7 +117,7 @@
     .why-choose-sec .btn{
         margin: 30px 0 0;
         position: absolute;
-        bottom: -60px;
+        bottom: -90px;
         left: 12px;
     }
     h2{
@@ -151,9 +162,11 @@
 
     .best-property-sec h3 span {
         margin-right: 10px;
-        font-size: 13px;
+        font-size: 18px;
     }
-
+    .best-property-sec h3{
+        font-size: 22px;
+    }
     .loginModelFlex{
         flex-wrap: wrap;
     }
@@ -166,6 +179,37 @@
     }
     .login-right{
         padding: 30px 20px;
+    }
+
+    .editor-content h1{
+        font-size: 35px;
+        margin: 0 0 20px;
+    }
+    .editor-content h2{
+        font-size: 25px;
+        margin: 0 0 20px;
+    }
+    .editor-content h3{
+        font-size: 20px;
+        margin: 0 0 20px;
+    }
+    .editor-content h4{
+        font-size: 20px;
+        margin: 0 0 18px;
+    }
+    .editor-content h5{
+        font-size: 20px;
+        margin: 0 0 18px;
+    }
+    .editor-content h6{
+        font-size: 18px;
+        margin: 0 0 15px;
+    }
+    .editor-content ul li{
+        padding-left: 12px;
+    }
+    .editor-content{
+        padding: 40px 0;
     }
 }
 
@@ -239,7 +283,6 @@
         padding: 0;
         border-radius: 10px;
         width: 52px;
-        height: 47px;
     }
     .search-btn img{
         height: 12px;
@@ -250,6 +293,19 @@
     }
     .whatsApp{
         display: none;
+    }
+    .whatsApp-fixed{
+        display: flex;
+        position: fixed;
+        top: 50%;
+        right: 15px;
+        transform: translateY(-50%);
+        z-index: 9;
+        mix-blend-mode: difference;
+        color: var(--black-color); 
+        background-color: var(--white-color);
+        transition: color 0.3s ease;
+        border: 2px solid var(--white-color);
     }
     .city-select-sec {
         padding: 105px 0 45px;
@@ -382,6 +438,17 @@
         font-size: 16px;
         line-height: 140%;
     }
+    .checkbox-outer{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .intro-section{
+        padding: 30px 0 10px;
+    }
+
+    .editor-content{
+        padding: 50px 0;
+    }
 }
 
 @media screen and (max-width: 575px){
@@ -396,6 +463,9 @@
     .header-right .btn {
         padding: 8px 10px;
         font-size: 14px;
+    }
+    .editor-content{
+        padding: 40px 0;
     }
 }
 

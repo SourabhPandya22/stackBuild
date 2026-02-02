@@ -129,6 +129,19 @@ body {
     font-weight: 400;
     font-size: 20px;
     color: var(--text-color);
+    padding-top: 120px;
+    position: relative;
+}
+body::before{
+    content: '';
+    position: absolute;
+    height: 130px;
+    width: 100%;
+    left: 0;
+    top: 0;
+    right: 0;
+    background-color: #FBFBFB;
+    z-index: -1;
 }
 ol, ul {
 	list-style: none;
@@ -265,11 +278,13 @@ h4{
 Header CSS
 ===================*/
 header{
-    position: sticky;
+    position: fixed;
     left: 0;
     right: 0;
-    top: 20px;
+    top: 0;
     z-index: 99;
+    backdrop-filter: blur(10px);
+    padding: 20px 0 0;
 }
 .header-inner{
     border: 1px solid #D9DBE9;
@@ -316,7 +331,7 @@ Header CSS
     display: flex;
     gap: 20px;
 }
-.city-select-inner select{
+.city-select-inner select, .city-select-inner .form-select{
     border: 1px solid #E9E9E9;
     padding: 16px 25px 16px 55px;
     color: var(--orange-color);
@@ -363,7 +378,14 @@ select::-ms-expand {
 .input-group{
     background-color: #F6F6F6; 
     border-radius: 12px;
-    max-width: 477px;
+    width: 100%;
+}
+#citySelect:-webkit-autofill {
+    box-shadow: 0 0 0 30px white inset !important;
+}
+
+#citySelect::-webkit-calendar-picker-indicator {
+    display: none !important;
 }
 .city-search{
     color: #656565;
@@ -583,6 +605,10 @@ best property section
     font-size: 15px;
     line-height: 28px;
     text-align: center;
+}
+.best-propert-detail .price::before{
+    content: '\20B9';
+    margin-right: 3px;
 }
 /* =================
 best property section
@@ -1084,7 +1110,8 @@ Gallery Grid CSS
     height: 18px;
     width: 18px;
     background-repeat: no-repeat;
-    background-position: center left;
+    background-position: center center;
+    background-color: transparent !important;
 }
 .property-detail-info ul li:first-child::before{
     background-image: url('../img/icons/rupay.png');
@@ -1254,6 +1281,17 @@ textarea{
 }
 .property-add-form > .row{
     row-gap: 30px;
+}
+
+.btn-orange#verifyBtn{
+    background-color: var(--white-color);
+    border-color: var(--orange-color);
+    color: var(--orange-color);
+}
+.btn-orange#verifyBtn:hover{
+    background-color: var(--black-color);
+    color: var(--white-color);
+    border-color: var(--black-color);
 }
 .property-add-form
 .upload-box {
@@ -1667,4 +1705,167 @@ textarea{
     margin: 0;
     font-size: 20px;
     line-height: 100%;
+}
+
+.checkbox-outer{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    flex-wrap: wrap;
+}
+.cstm-checkbox{
+    position: relative;
+}
+.cstm-checkbox label{
+    /* font-family: Roboto; */
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 14px;
+    line-height: 20px;
+    position: relative;
+    color: var(--black-color);
+    padding-left: 28px;
+    cursor: pointer;
+}
+.cstm-checkbox input[type="checkbox"]{
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+}
+.cstm-checkbox input[type="checkbox"] + label::before{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 20px;
+    width: 20px;
+    border-radius: 2px;
+    border: 2px solid #D3DAE7;
+    transition: all 0.3s ease-in-out;
+}
+.cstm-checkbox input[type="checkbox"]:checked + label::before{
+    background-color: var(--orange-color);
+    border-color: var(--orange-color);
+}
+.cstm-checkbox input[type="checkbox"] + label::after{
+    content: '';
+    position: absolute;
+    height: 12px;
+    width: 7px;
+    border: 3px solid #F7F7F7;
+    left: 6px;
+    top: 2px;
+    border-left: 0;
+    border-top: 0;
+    transform: rotate(45deg);
+    opacity: 0;
+    visibility: hidden;
+}
+.cstm-checkbox input[type="checkbox"]:checked + label::after{
+    opacity: 1;
+    visibility: visible;
+}
+.area-selectionModel .btn-wrap{
+    justify-content: center;
+    margin-top: 35px;
+    text-align: center;
+}
+.popCloseBtn{
+    position: static;
+    background-color: transparent;
+    opacity: 0.5;
+}
+
+.editor-content{
+    padding: 60px 0 150px;
+    margin: 0;
+}
+.editor-content p, .editor-content ul, .editor-content ol{
+    line-height: 150%;
+    font-family: 'Inter';
+    font-weight: 400;
+    font-size: 20px;
+    color: var(--text-color);
+}
+.editor-content a{
+    color: var(--orange-color);
+}
+.editor-content a:hover{
+    color: #000000;
+}
+.editor-content h1{
+    font-size: 42px;
+    line-height: 120%;
+    color: var(--black-color);
+    margin: 0 0 30px;
+    font-weight: 500;
+}
+.editor-content h2{
+    font-size: 34px;
+    line-height: 120%;
+    color: var(--black-color);
+    margin: 0 0 25px;
+    font-weight: 500;
+}
+.editor-content h3{
+    font-size: 25px;
+    line-height: 120%;
+    color: var(--black-color);
+    margin: 0 0 20px;
+    font-weight: 500;
+}
+.editor-content h4{
+    font-size: 22px;
+    line-height: 110%;
+    color: var(--black-color);
+    margin: 0 0 18px;
+    font-weight: 500;
+}
+.editor-content h5{
+    font-size: 20px;
+    line-height: 100%;
+    color: var(--black-color);
+    margin: 0 0 18px;
+    font-weight: 500;
+}
+.editor-content h6{
+    font-size: 18px;
+    line-height: 100%;
+    color: var(--black-color);
+    margin: 0 0 15px;
+    font-weight: 500;
+}
+.editor-content ul li{
+    position: relative;
+    padding-left: 20px;
+}
+.editor-content ul li::before{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    height: 6px;
+    width: 6px;
+    background-color: var(--orange-color);
+    border-radius: 50%;
+}
+ol{
+    counter-reset: myCounter;
+}
+ol li{
+    counter-increment: myCounter;
+}
+ol li::before{
+    content: counter(myCounter)". ";
+    color: inherit;
+    font-size: inherit;
+}
+table{
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.whatsApp-fixed{
+    display: none;
 }
